@@ -1,0 +1,109 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0b1020;
+    color:white;
+}
+
+header{
+    background:#121a33;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.container{
+    padding:20px;
+}
+
+.card{
+    background:#1d1d1d;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+.video-card{
+    background:#222;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+}
+
+.channel{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 0;
+}
+
+.channel img{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+video{
+    width:100%;
+    max-width:700px;
+}
+
+.galaxy{
+    background:
+    radial-gradient(circle at top,
+    #5d4bff,
+    #0a0a2f);
+}
+
+.rainbow{
+    background:
+    linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        green,
+        blue,
+        indigo,
+        violet
+    );
+}
+
+.radioactive{
+    background:
+    radial-gradient(
+        circle,
+        #b6ff00,
+        #003300
+    );
+}
