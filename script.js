@@ -53,7 +53,7 @@ function signup() {
     const username =
     document.getElementById(
         "signupUser"
-    ).value;
+    ).value.trim();
 
     const password =
     document.getElementById(
@@ -86,7 +86,7 @@ function signup() {
 
     saveUsers(users);
 
-    alert("Account created");
+    alert("Account created successfully.");
 }
 
 function login() {
@@ -109,7 +109,7 @@ function login() {
     );
 
     if (!user) {
-        alert("Incorrect login");
+        alert("Incorrect username or password.");
         return;
     }
 
@@ -148,12 +148,12 @@ function saveChannel() {
     user.channelName =
     document.getElementById(
         "channelName"
-    ).value;
+    ).value.trim();
 
     user.channelPic =
     document.getElementById(
         "channelPic"
-    ).value;
+    ).value.trim();
 
     saveUsers(users);
 
@@ -164,12 +164,27 @@ function saveChannel() {
         JSON.stringify(user)
     );
 
-    alert("Channel saved");
+    updateUI();
+
+    alert("Channel saved.");
 }
 
 function uploadVideo() {
 
-    if (!currentUser) return;
+    if (!currentUser) {
+        alert("You must sign in first.");
+        return;
+    }
+
+    if (
+        !currentUser.channelName ||
+        currentUser.channelName.trim() === ""
+    ) {
+        alert(
+            "You must create a channel before uploading videos."
+        );
+        return;
+    }
 
     const title =
     document.getElementById(
@@ -182,7 +197,7 @@ function uploadVideo() {
     ).files[0];
 
     if (!file) {
-        alert("Choose a video");
+        alert("Choose a video.");
         return;
     }
 
@@ -196,20 +211,32 @@ function uploadVideo() {
 
         videos.push({
             id: Date.now(),
-            title,
+            title:
+                title || "Untitled Video",
             src: reader.result,
             owner:
-            currentUser.username,
+                currentUser.username,
             channelName:
-            currentUser.channelName ||
-            currentUser.username,
+                currentUser.channelName,
             channelPic:
-            currentUser.channelPic
+                currentUser.channelPic || ""
         });
 
         saveVideos(videos);
 
+        document.getElementById(
+            "videoTitle"
+        ).value = "";
+
+        document.getElementById(
+            "videoFile"
+        ).value = "";
+
         renderVideos();
+
+        alert(
+            "Video uploaded successfully."
+        );
     };
 
     reader.readAsDataURL(file);
@@ -256,7 +283,10 @@ function renderVideos() {
 
     box.innerHTML = "";
 
-    getVideos().forEach(video => {
+    const videos =
+    getVideos();
+
+    videos.forEach(video => {
 
         const div =
         document.createElement("div");
@@ -271,7 +301,7 @@ function renderVideos() {
                 ${
                     video.channelPic
                     ?
-                    `<img src="${video.channelPic}">`
+                    `<img src="${video.channelPic}" alt="Channel">`
                     :
                     ""
                 }
@@ -321,21 +351,23 @@ function updateUI() {
         !!currentUser
     );
 
-    const signedIn =
-    !!currentUser;
-
     document.getElementById(
         "channelBox"
     ).classList.toggle(
         "hidden",
-        !signedIn
+        !currentUser
     );
+
+    const hasChannel =
+        currentUser &&
+        currentUser.channelName &&
+        currentUser.channelName.trim() !== "";
 
     document.getElementById(
         "uploadBox"
     ).classList.toggle(
         "hidden",
-        !signedIn
+        !hasChannel
     );
 
     document.getElementById(
